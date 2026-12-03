@@ -25,7 +25,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 
 - **Which agents show**: blocked agents, done agents, agents whose sub-agent is blocked (or reports `error`), and pinned agents. Working and idle agents don't show unless pinned. A sub-agent's own `done` doesn't count: it reports to its parent.
 - **Done stays done**: Herdr turns `done` into `idle` once someone looks at the agent. This list reads herdr-core's status instead, which keeps `done` until the agent starts its next turn.
-- **Clear by hand**: a done row's hover shows a check button that clears it without answering. Cleared agents are kept in the mod's `localStorage` (`cleared`) and drop out of it as soon as herdr-core leaves `done`, so the agent's next finish shows again.
+- **Clear by hand**: a done row's hover shows a check button that clears it without answering. Cleared agents are kept in the mod's `localStorage` (`cleared`) and drop out of it as soon as herdr-core leaves `done`, so the agent's next finish shows again. A terminal missing from `terminals()` only drops its clear when its machine is `ready` in `machines()`: a machine that's loading or offline lists no terminals, and its clears are kept until it's back.
 - **Order**: Pinned first, then Blocked, then Done; inside each, the agent that has waited longest comes first.
 - **Ages** count from when this mod saw the agent change state (done and idle count as one state) and are kept in the mod's `localStorage` for 30 days. They tick every 30 seconds.
 - **Click** a row to focus that agent's pane. Click a sub-agent to focus its pane, or peek at it (`terminal.peek`) when it has none.
@@ -49,7 +49,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
   ```
 
   It takes no props.
-- Herdr functions: `agents`, `terminals`, `panes`, `focused`, `spaces`, `run`, `theme`, `shared`, `setShared`, `setAgentOrder`, `props`, `window`, `layout`.
+- Herdr functions: `agents`, `terminals`, `panes`, `focused`, `spaces`, `machines`, `run`, `theme`, `shared`, `setShared`, `setAgentOrder`, `props`, `window`, `layout`.
 - Commands: `pane.focus`, `terminal.peek`, `terminal.pin`, `layout.resize`.
 - Shared state: `sidebar.width` and `sidebar.collapsed`, which the `»` button writes like the shipped sidebar mods do. It reads `space.avatars` (`{ [space id]: { icon, initial, fill } }`), which space-groups publishes; when a space has no entry, the row falls back to the program icon.
 - Shipped pieces it uses: icons from `mods/workspace-chrome/` (`spinner`, `chevron-down`, `chevron-right`, `pin`, `pin-off`, `check`).
@@ -72,6 +72,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 - A sub-agent started with `hc run` from a working agent, reporting `blocked`, moves its parent into Blocked and draws under it with tree lines.
 - Pinning a working agent from its hover button puts it under Pinned; unpinning removes it.
 - Clearing a done agent from its hover check removes the row, it stays gone after a restart, and it comes back under Done when that agent finishes its next turn.
+- A cleared agent on another machine stays cleared while that machine is offline and after it reconnects.
 - `agent.next` cycles through exactly the rows shown, in order.
 - With space-groups in the same layout, each row's avatar matches its space's avatar in the sidebar, and changing a space's icon there changes it here. Without it, rows show program icons.
 - Narrowing the sidebar under 160px shows numbered rows with status marks and a `»` button that restores the width.
