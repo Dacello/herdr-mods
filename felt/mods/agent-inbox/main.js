@@ -119,8 +119,7 @@ export default class Agents extends View {
   // Forgets a clear once its agent has left done. A terminal missing from the list only
   // counts as gone when its machine is ready: while one loads or is offline, its terminals
   // aren't listed, and their clears must survive that.
-  pruneCleared(all) {
-    const status = new Map(all.map((k) => [k.address, k.status]));
+  pruneCleared(status) {
     const ready = new Set(machines().filter((m) => m.layout === "ready").map((m) => m.name ?? ""));
     let dropped = false;
     for (const k of Object.keys(this.cleared)) {
@@ -264,10 +263,10 @@ export default class Agents extends View {
     // Herdr's own status turns done into idle once someone looks; the core keeps done until
     // the agent's next turn starts, so a finished agent stays here until you answer it
     // or clear it by hand (the hover button). A clear lasts until the core leaves done.
-    const waiting = new Set(all.filter((k) => k.status === "done").map((k) => k.address));
-    this.pruneCleared(all);
-    let list = agents().map((a) => (a.status === "idle" && waiting.has(a.address) && !this.cleared[a.address] ? { ...a, status: "done" } : a));
-    list = list.map((a) => (a.status === "done" && this.cleared[a.address] ? { ...a, status: "idle" } : a));
+    const core = new Map(all.map((k) => [k.address, k.status]));
+    this.pruneCleared(core);
+    let list = agents().map((a) => ((a.status === "idle" || a.status === "done") && core.get(a.address) === "done"
+      ? { ...a, status: this.cleared[a.address] ? "idle" : "done" } : a));
     this.listed = new Map(list.map((a) => [a.address, a.status]));
     this.migratePins(all);
     const shown = focused()?.agent;
