@@ -26,7 +26,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `spaces` block 
 - **Agent status**: working shows `◐` and the time since the turn started. Blocked and done show `●` and the time since the status changed. Idle shows nothing. Ages tick every 30 seconds.
 - **Click** a row to show that space. **Right-click** opens the shipped space menu. **Drag** a row onto another row of the same machine to move it there; a 2px `accent` line shows where it will land.
 - **Group headers** fold and unfold on click; the stale line opens and closes on click. Both are remembered per mod in `localStorage`.
-- **Sort button** opens a 190×140 popup: Manual (made or dragged order), A–Z, Recent (latest agent activity first). The choice is shared by every copy (`shared("spaces.sort")`).
+- **Sort button** opens a 190×140 popup: Manual (made or dragged order), A–Z, Recent (latest agent activity first). It orders each group, or each machine's spaces when there are no groups; a worktree space stays under its repo's space. The choice is shared by every copy (`shared("spaces.sort")`).
 - **Avatar click** opens the icon picker, a 300×520 popup:
   - A text field. Type a description and press Enter: it asks Claude (`claude -p --model haiku`) for 12 emoji and shows them under "Generated".
   - 🎲 Random picks from every pool; Auto removes the chosen icon.
@@ -86,7 +86,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `spaces` block 
 - A space made with New worktree shows under its repo's row with a branch icon, its branch and ahead/behind are right, and a second worktree of the same repo lines up under it with `├─` / `└─` order.
 - An agent that is working shows `◐` with a growing age; one that finishes while you look elsewhere shows `●` in the `done` color.
 - Renaming a space to `stale · Something` dims it and folds it under "Stale · 1".
-- The sort popup reorders rows within each group, and the choice survives a restart.
+- The sort popup reorders rows within each group (or within each machine without groups), worktree rows move with their repo's space, and the choice survives a restart.
 - Clicking an avatar opens the picker; picking an icon changes it; picking a group chip moves the space.
 - Narrowing the sidebar under 160px shows numbered rail cells.
 - `shared("space.avatars")` has an entry for every space, and picking a new icon in the picker updates it.

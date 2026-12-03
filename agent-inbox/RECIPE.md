@@ -35,7 +35,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 
 ## Built from
 
-- One mod, `mods/agent-inbox`, with `"place": "none"`. It is a copy of Herdr's shipped `agents` mod (0.1.18), reduced to blocked and done, oldest first, with the sort menu removed.
+- One mod, `mods/agent-inbox`, with `"place": "none"`. It is a copy of Herdr's shipped `agents` mod (0.1.18), reduced to blocked and done, oldest first, with the sort menu, the grouped-by-space view and the old pin migration removed.
 - Use it in a copy of `main` (`layout.clone`), replacing the `agents` block's content:
 
   ```sh
@@ -61,7 +61,6 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 - An agent whose sub-agent is blocked lists under Blocked but shows its own status (often the working spinner); the `!` is on the sub-agent row.
 - The rail reads the width of the layout node with id `sidebar`. A layout without that id never shows the rail.
 - Sub-agents only appear for terminals started with a parent (`hc run` from inside the agent, or `--parent`). Kept sub-agents with their own pane get their own row only when pinned.
-- `main.js` still holds the shipped mod's sort-menu code (used only when opened with `props: { sortMenu: true }`) and a one-time move of pins kept in `localStorage` by older versions to terminal labels. Neither runs in normal use.
 
 ## Done when
 
