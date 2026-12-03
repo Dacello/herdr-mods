@@ -26,7 +26,7 @@ Left to right, with no system title bar (macOS window buttons sit at 12, 16 insi
 
 - **Agent status** shows in three places: the spaces list (`◐` working, `●` blocked or done, each with its age), the "Needs you" list (spinner, `!`, dot), and each pane header.
 - **Spaces**: click to show, right-click for the space menu, drag to reorder, click an avatar to pick an emoji or a group. New worktree (space menu or `+` menu) makes a space that nests under its repo.
-- **Needs you**: click to focus the agent, hover to pin it to the top; blocked agents come first, then finished ones, longest waiting first.
+- **Needs you**: click to focus the agent, hover to pin it to the top or clear a finished one; blocked agents come first, then finished ones, longest waiting first.
 - **Panes**: click to focus (the emerald border moves), drag by the grip at the top center to rearrange, split and zoom from the header.
 - **Panel**: Files and Changes from the tab bar open the right card; the choice is remembered per space.
 - **Sidebar**: `ctrl-shift-b` hides it; narrower than 160px, both lists switch to a numbered rail.

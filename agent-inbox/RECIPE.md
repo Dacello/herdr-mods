@@ -1,6 +1,6 @@
 # Agent Inbox
 
-A "Needs you" list for the Herdr app sidebar: only the agents waiting on you, blocked ones first, then the ones that finished, each group with the longest-waiting at the top. A finished agent stays until its next turn starts, even after you've looked at it, so the list works like an inbox you clear by answering. Agents you pin stay at the top whatever they're doing, and an agent whose sub-agent is blocked moves into Blocked with its sub-agents drawn as a tree underneath.
+A "Needs you" list for the Herdr app sidebar: only the agents waiting on you, blocked ones first, then the ones that finished, each group with the longest-waiting at the top. A finished agent stays until its next turn starts, even after you've looked at it, so the list works like an inbox you clear by answering, or by clearing a row by hand. Agents you pin stay at the top whatever they're doing, and an agent whose sub-agent is blocked moves into Blocked with its sub-agents drawn as a tree underneath.
 
 ![Agent Inbox](preview.png)
 
@@ -25,10 +25,11 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 
 - **Which agents show**: blocked agents, done agents, agents whose sub-agent is blocked (or reports `error`), and pinned agents. Working and idle agents don't show unless pinned. A sub-agent's own `done` doesn't count: it reports to its parent.
 - **Done stays done**: Herdr turns `done` into `idle` once someone looks at the agent. This list reads herdr-core's status instead, which keeps `done` until the agent starts its next turn.
+- **Clear by hand**: a done row's hover shows a check button that clears it without answering. Cleared agents are kept in the mod's `localStorage` (`cleared`) and drop out of it as soon as herdr-core leaves `done`, so the agent's next finish shows again.
 - **Order**: Pinned first, then Blocked, then Done; inside each, the agent that has waited longest comes first.
 - **Ages** count from when this mod saw the agent change state (done and idle count as one state) and are kept in the mod's `localStorage` for 30 days. They tick every 30 seconds.
 - **Click** a row to focus that agent's pane. Click a sub-agent to focus its pane, or peek at it (`terminal.peek`) when it has none.
-- **Hover** a row: the age turns into a pin button. Pinning (`terminal.pin`) stores `herdr.pinned` on the terminal, so every Herdr client shows it, and it goes when the terminal ends.
+- **Hover** a row: the age turns into a pin button, with a clear (check) button before it on done rows. Pinning (`terminal.pin`) stores `herdr.pinned` on the terminal, so every Herdr client shows it, and it goes when the terminal ends.
 - **Fold**: click a section header to fold it; click the chevron or the program icon on a parent row to fold its sub-agents. Folds last until the mod restarts.
 - **Keyboard**: the list publishes its order with `setAgentOrder`, so `agent.next`, `agent.prev` and `agent.select {index}` walk only the agents that need you, top to bottom.
 
@@ -51,7 +52,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 - Herdr functions: `agents`, `terminals`, `panes`, `focused`, `spaces`, `run`, `theme`, `shared`, `setShared`, `setAgentOrder`, `props`, `window`, `layout`.
 - Commands: `pane.focus`, `terminal.peek`, `terminal.pin`, `layout.resize`.
 - Shared state: `sidebar.width` and `sidebar.collapsed`, which the `»` button writes like the shipped sidebar mods do. It reads `space.avatars` (`{ [space id]: { icon, initial, fill } }`), which space-groups publishes; when a space has no entry, the row falls back to the program icon.
-- Shipped pieces it uses: icons from `mods/workspace-chrome/` (`spinner`, `chevron-down`, `chevron-right`, `pin`, `pin-off`).
+- Shipped pieces it uses: icons from `mods/workspace-chrome/` (`spinner`, `chevron-down`, `chevron-right`, `pin`, `pin-off`, `check`).
 - It runs no programs and makes no network requests.
 
 ## Watch out
@@ -70,6 +71,7 @@ Top to bottom, inside the sidebar block it replaces (the shipped `agents` block 
 - Two blocked agents list with the one that blocked first on top.
 - A sub-agent started with `hc run` from a working agent, reporting `blocked`, moves its parent into Blocked and draws under it with tree lines.
 - Pinning a working agent from its hover button puts it under Pinned; unpinning removes it.
+- Clearing a done agent from its hover check removes the row, it stays gone after a restart, and it comes back under Done when that agent finishes its next turn.
 - `agent.next` cycles through exactly the rows shown, in order.
 - With space-groups in the same layout, each row's avatar matches its space's avatar in the sidebar, and changing a space's icon there changes it here. Without it, rows show program icons.
 - Narrowing the sidebar under 160px shows numbered rows with status marks and a `»` button that restores the width.
